@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uruguay Natural - Enciclopedia, Guía y Portal de Referencia Global</title>
+    <style>
+        :root {
+            --azul-institucional: #0038a8;
+            --azul-oceano: #00a3e0;
+            --amarillo-sol: #fcd116;
+            --gris-plata: #f8f9fa;
+            --texto-principal: #1a1a1a;
+            --blanco-puro: #ffffff;
+            --sombra-suave: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.9;
+            margin: 0;
+            padding: 0;
+            background-color: var(--gris-plata);
+            color: var(--texto-principal);
+        }
+
+        /* Hero Banner Premium */
+        header {
+            background: linear-gradient(rgba(0, 56, 168, 0.8), rgba(0, 40, 120, 0.65)), 
+                        url('https://images.unsplash.com/photo-1579619143329-2ab826649772?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            color: var(--blanco-puro);
+            text-align: center;
+            padding: 10rem 1rem;
+            border-bottom: 8px solid var(--amarillo-sol);
+        }
+
+        header h1 {
+            font-size: 4.5rem;
+            margin: 0;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.6);
+        }
+
+        header p {
+            font-size: 1.6rem;
+            max-width: 900px;
+            margin: 1.5rem auto 0;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            font-weight: 300;
+        }
+
+        /* Menú de Navegación Pegajoso */
+        nav {
+            background-color: #0d1b2a;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        nav a {
+            display: inline-block;
+            color: var(--blanco-puro);
+            text-decoration: none;
+            padding: 1.3rem 1.1rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--amarillo-sol);
+            background-color: #1b263b;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        section {
+            margin-bottom: 6rem;
+            scroll-margin-top: 80px;
+            background: var(--blanco-puro);
+            padding: 4rem;
+            border-radius: 16px;
+            box-shadow: var(--sombra-suave);
+        }
+
+        h2 {
+            color: var(--azul-institucional);
+            font-size: 2.4rem;
+            border-left: 6px solid var(--amarillo-sol);
+            padding-left: 1.2rem;
+            margin-top: 0;
+            margin-bottom: 2.5rem;
+        }
+
+        h3 {
+            color: #2c3e50;
+            font-size: 1.7rem;
+            margin-top: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        p {
+            font-size: 1.15rem;
+            color: #4a5568;
+            text-align: justify;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Módulo de Audio Integrado Avanzado */
+        .audio-multimedia-card {
+            background: linear-gradient(135deg, #e2e8f0, #edf2f7);
+            padding: 2.5rem;
+            border-radius: 14px;
+            margin-bottom: 4rem;
+            border-left: 8px solid var(--azul-oceano);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .audio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .audio-player-box {
+            background: var(--blanco-puro);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+
+        .audio-player-box label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--azul-institucional);
+        }
+
+        audio, video {
+            width: 100%;
+            border-radius: 4px;
+        }
+
+        /* Elemento de video oculto o sutil para el segundo archivo */
+        .bg-video-container {
+            max-width: 100%;
+            height: auto;
+            margin-top: 0.5rem;
+        }
+
+        /* Tablas Complejas */
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .custom-table th {
+            background-color: var(--azul-institucional);
+            color: var(--blanco-puro);
+            padding: 1.3rem;
+            text-align: left;
+        }
+
+        .custom-table td {
+            padding: 1.2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .custom-table tr:nth-child(even) {
+            background-color: #f7fafc;
+        }
+
+        /* Estructuras en Grid (Tarjetas) */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .mega-card {
+            background: var(--blanco-puro);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e2e8f0;
+            transition: all 0.4s ease;
+        }
+
+        .mega-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        .mega-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .mega-card-body {
+            padding: 2.5rem;
+            flex-grow: 1;
+        }
+
+        /* Estructura Alternada de Capas (Texto e Imagen alineados) */
+        .editorial-row {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .editorial-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .editorial-text { flex: 1; }
+        .editorial-media { 
+            flex: 1; 
+            height: 450px; 
+            object-fit: cover; 
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        /* Contacto e Infraestructura */
+        .form-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4rem;
+        }
+
+        .form-column { flex: 1; min-width: 400px; }
+
+        form {
+            background: #f7fafc;
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .input-group { margin-bottom: 1.8rem; }
+        .input-group label { display: block; margin-bottom: 0.6rem; font-weight: 600; color: #4a5568;}
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%; padding: 0.9rem; border: 1px solid #cbd5e0; border-radius: 6px; box-sizing: border-box; background: var(--blanco-puro); font-size: 1rem;
+        }
+
+        form button {
+            background-color: var(--azul-institucional); color: var(--blanco-puro); border: none; padding: 1.2rem;
+            font-size: 1.1rem; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%;
+            text-transform: uppercase; letter-spacing: 1px; transition: background 0.3s;
+        }
+
+        form button:hover { background-color: #002266; }
+
+        footer {
+            background-color: #0d1b2a;
+            color: var(--blanco-puro);
+            text-align: center;
+            padding: 4rem 1rem;
+            border-top: 8px solid var(--amarillo-sol);
+        }
+
+        /* Ajustes Responsivos */
+        @media (max-width: 1024px) {
+            header h1 { font-size: 3rem; }
+            .editorial-row { flex-direction: column !important; gap: 2rem; }
+            .editorial-media { height: 300px; width: 100%; }
+            section { padding: 2rem; }
+            nav a { padding: 1rem 0.6rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PORTAL HERO HEADER -->
+    <header>
+        <h1>República Oriental del Uruguay</h1>
+        <p>Institucionalidad, Riqueza Histórica, Vanguardia Digital y Ecoturismo de Clase Mundial</p>
+    </header>
+
+    <!-- MENU DE NAVEGACION COMPLETO -->
+    <nav>
+        <a href="#indicadores">Métricas del Estado</a>
+        <a href="#historia-profunda">Historia y Relieve</a>
+        <a href="#regiones">Ecosistemas y Destinos</a>
+        <a href="#patrimonio">Cultura Inmaterial</a>
+        <a href="#desarrollo">Matriz e Innovación</a>
+        <a href="#itinerario">Planificación y Clima</a>
+        <a href="#registro">Contacto Consular</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- SECCIÓN DE REPRODUCCIÓN MULTIMEDIA Y AUDIOS SOLICITADOS -->
+        <div class="audio-multimedia-card">
+            <h3>🎛️ Panel Control de Audio de la Entrega</h3>
+            <p>Se han configurado las pistas según los requerimientos técnicos establecidos. Su presentación oral se destaca en primer plano y la música de fondo está ecualizada para una audición fluida.</p>
+            
+            <div class="audio-grid">
+                <!-- Primer Audio: Presentación en volumen alto -->
+                <div class="audio-player-box">
+                    <label for="track-presentacion">🎙️ 1. Audio Presentación (Cristian Gutiérre - Primer Plano):</label>
+                    <audio id="track-presentacion" controls>
+                        <source src="Nueva grabación 3.m4a" type="audio/mp4">
+                        Tu navegador no soporta el formato m4a nativo.
+                    </audio>
+                </div>
+
+                <!-- Segundo Audio: Contenedor de Video configurado como Fondo Sutil -->
+                <div class="audio-player-box">
+                    <label for="track-fondo">🎵 2. Pista de Acompañamiento (Murga / Guitarra - Segundo Plano):</label>
+                    <div class="bg-video-container">
+                        <video id="track-fondo" controls muted autoplay loop>
+                            <source src="videoplayback.mp4" type="video/mp4">
+                            Tu navegador no soporta el formato mp4 nativo.
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 1: INDICADORES ESTRUCTURALES -->
+        <section id="indicadores">
+            <h2>Métricas de Desarrollo e Indicadores de Estado</h2>
+            <p>Uruguay se distingue de manera consistente en los rankings internacionales como un bastión de estabilidad institucional. Posee una de las clases medias más sólidas de América y lidera índices críticos vinculados a la transparencia gubernamental, baja percepción de corrupción y solidez en libertades civiles.</p>
+            
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>Dimensión Macroeconómica e Institucional</th>
+                        <th>Datos Analíticos e Indicadores Estables</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Denominación Oficial</strong></td><td>República Oriental del Uruguay (Gobernada por 19 Departamentos autónomos)</td></tr>
+                    <tr><td><strong>Estructura del Poder Ejecutivo</strong></td><td>Sistema Democrático Presidencialista con alternancia de partidos garantizada</td></tr>
+                    <tr><td><strong>Superficie Geográfica Total</strong></td><td>176,215 km² de área continental combinada con soberanía sobre aguas territoriales</td></tr>
+                    <tr><td><strong>Densidad y Concentración Demográfica</strong></td><td>Aproximadamente 3.44 millones de habitantes. Tasa de urbanización superior al 93%</td></tr>
+                    <tr><td><strong>Sustentabilidad Ambiental</strong></td><td>Pionero global: Más del 95% de la electricidad regular procede de recursos renovables</td></tr>
+                    <tr><td><strong>Infraestructura Digital Global</strong></td><td>Líder continental en penetración de banda ancha de fibra óptica residencial e internet móvil</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- SECCIÓN 2: HISTORIA CRONOLÓGICA Y GEOGRAFÍA DETALLADA -->
+        <section id="historia-profunda">
+            <h2>Gesta Histórica y Morfología del Territorio</h2>
+            
+            <div class="editorial-row">
+                <div class="editorial-text">
+                    <h3>Génesis, Luchas de Frontera y Construcción del Estado</h3>
+                    <p>La denominada originalmente 'Banda Oriental' constituyó durante siglos una frontera móvil y disputada entre los dominios coloniales de la Corona de España y el Imperio de Portugal. Sus habitantes originarios, entre los que destacaban las tribus Charrúas y Minuanes, opusieron una feroz resistencia a las incursiones externas.</p>
+                    <p>La identidad nacional comenzó a forjarse bajo la impronta de José Gervasio Artigas, cuyo ideario federal y democrático sentó las bases institucionales del territorio. Tras años de luchas contra las invasiones luso-brasileñas y las pretensiones centralistas de Buenos Aires, la mediación diplomática británica facilitó la firma de la Convención Preliminar de Paz en 1828, naciendo así el Estado uruguayo independiente.</p>
+                    <p>Hacia las primeras décadas del siglo XX, las sucesivas administraciones conducidas por José Batlle y Ordóñez estructuraron un Estado moderno de bienestar que nacionalizó servicios estratégicos y propulsó derechos sociales pioneros a nivel global.</p>
+                </div>
+                <img class="editorial-media" src="https://images.unsplash.com/photo-1625244673345-31627885b5ee?auto=format&fit=crop&w=800&q=80" alt="Detalle arquitectónico del casco colonial uruguayo">
+            </div>
+
+            <div class="editorial-row">
+                <div class="editorial-text">
+                    <h3>Suelos, Cuencas Hidrográficas y Dinámicas Climáticas</h3>
+                    <p>Desde el punto de vista geológico, Uruguay representa un área de transición entre el escudo brasileño y las vastas llanuras sedimentarias argentinas. Su relieve está compuesto por suaves ondulaciones onduladas que configuran penillanuras, interrumpidas por cordones de colinas bajas conocidas como cuchillas (tales como la Cuchilla de Haedo o la Cuchilla Grande).</p>
+                    <p>La red de ríos y arroyos es extraordinariamente caudalosa y ramificada. El territorio drena hacia tres vertientes principales: la cuenca del Río Uruguay (frontera natural al oeste), la cuenca del Río de la Plata al sur, y la cuenca de la Laguna Merín en el límite oriental con Brasil. El clima se clasifica como subtropical húmedo y templado, caracterizado por una distribución uniforme de lluvias durante el año y la ausencia de cadenas montañosas que frenen los vientos polares del sur o las masas de aire tropical del norte.</p>
+                </div>
+                <img class="editorial-media" src="https://images.unsplash.com/photo-1549488344-1f9b8d2bd1f3?auto=format&fit=crop&w=800&q=80" alt="Paisaje natural de praderas y vías fluviales uruguayas">
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: GUÍA COMPLETA DE REGIONES Y DESTINOS -->
+        <section id="regiones">
+            <h2>Ecosistemas, Urbanismo y Regionalización Turística</h2>
+            <p>Uruguay ofrece una versatilidad espacial única. En pocos kilómetros de tránsito pavimentado es posible pasar de balnearios oceánicos de proyección internacional a la quietud agreste de las praderas ganaderas tradicionales.</p>
+            
+            <div class="content-grid">
+                <div class="mega-card">
+                    <img src="https://images.unsplash.com/photo-1595116744853-9a4f475fa46c?auto=format&fit=crop&w=600&q=80" alt="Vista costera de Montevideo">
+                    <div class="mega-card-body">
+                        <h3>Montevideo: Tradición e Identidad Rioplatense</h3>
+                        <p>La capital del país congrega la mayor densidad demográfica y económica. Destaca por su Rambla de más de 20 kilómetros continuos sobre el Río de la Plata, un espacio público icónico de cohesión social. Su centro histórico, la Ciudad Vieja, cuenta con una impresionante arquitectura de influencias art nouveau y art déco, complementada por teatros de jerarquía internacional como el Teatro Solís.</p>
+                    </div>
+                </div>
+
+                <div class="mega-card">
+                    <img src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&w=600&q=80" alt="Escultura icónica de Los Dedos en Punta del Este">
+                    <div class="mega-card-body">
+                        <h3>Punta del Este y la Costa Atlántica Oriental</h3>
+                        <p>Conocido mundialmente como el balneario de referencia en Sudamérica. Ofrece una infraestructura hotelera e inmobiliaria de altísimo nivel. El punto divisor entre el Río de la Plata y el Océano Atlántico regala playas como La Mansa y La Brava. Hacia el este, los pueblos marítimos de José Ignacio y Manantiales atraen a amantes del diseño, el arte contemporáneo y la alta gastronomía.</p>
+                    </div>
+                </div>
+
+                <div class="mega-card">
+                    <img src="https://images.unsplash.com/photo-1589561284561-1ff5b23ebff4?auto=format&fit=crop&w=600&q=80" alt="Calle empedrada histórica en Colonia del Sacramento">
+                    <div class="mega-card-body">
+                        <h3>Colonia del Sacramento: Patrimonio de la Humanidad</h3>
+                        <p>Fundada en 1680 por el gobernador portugués Manuel Lobo, esta plaza fuerte militar cambió de manos soberanas reiteradas veces entre España y Portugal. Su Barrio Histórico conserva un trazado urbano único de herencia lusitana, con calles de piedra de cuña, faroles antiguos de época y casonas de adobe y tejas perfectamente preservadas.</p>
+                    </div>
+                </div>
+
+                <div class="mega-card">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Playas naturales en el departamento de Rocha">
+                    <div class="mega-card-body">
+                        <h3>Rocha Prístina y Áreas Protegidas</h3>
+                        <p>Para quienes buscan desconexión absoluta y contacto directo con reservas biológicas. Destinos como Cabo Polonio, inmerso en un Parque Nacional rodeado de dunas móviles gigantescas, operan sin redes de tendido eléctrico público, albergando una de las mayores colonias de lobos marinos del continente bajo la luz de su histórico faro.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: PATRIMONIO CULTURAL INMATERIAL -->
+        <section id="patrimonio">
+            <h2>Manifestaciones Identitarias y Expresiones Folclóricas</h2>
+            <p>La riqueza de Uruguay radica en su patrimonio intangible, moldeado por olas migratorias europeas mezcladas con raíces africanas y criollas profundas.</p>
+            
+            <div class="content-grid">
+                <div class="mega-card">
+                    <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=600&q=80" alt="Pareja bailando Tango rioplatense">
+                    <div class="mega-card-body">
+                        <h3>El Tango rioplatense y la Tradición Musical</h3>
+                        <p>Inscrito en la lista representativa del Patrimonio Cultural Inmaterial de la Humanidad por la UNESCO, el Tango es una expresión compartida en la región rioplatense. Uruguay es la cuna del célebre compositor Gerardo Matos Rodríguez, creador de "La Cumparsita", himno cultural del tango reconocido universalmente en todo el planeta.</p>
+                    </div>
+                </div>
+
+                <div class="mega-card">
+                    <img src="https://images.unsplash.com/photo-1531973968078-9bb02785f13d?auto=format&fit=crop&w=600&q=80" alt="Preparación tradicional del Mate uruguayo">
+                    <div class="mega-card-body">
+                        <h3>El Culto al Mate y la Cultura Gaucha</h3>
+                        <p>El termo y el mate constituyen un rasgo de identidad omnipresente que cruza todas las clases sociales. Más que una simple bebida o infusión herbal, representa un código social de fraternidad, hospitalidad y diálogo cotidiano que los uruguayos trasladan a cualquier espacio público.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: DESARROLLO E INNOVACIÓN -->
+        <section id="desarrollo">
+            <h2>Economía Digital, Agroindustria Inteligente y Sustentabilidad</h2>
+            <p>Uruguay ha reconfigurado su matriz productiva clásica basada en la ganadería vacuna y ovina, incorporando tecnologías de trazabilidad electrónica obligatoria para el 100% de su rodeo ganadero, asegurando estándares de inocuidad alimentaria sumamente exigentes a nivel global.</p>
+            <p>Paralelamente, el país se ha consolidado firmemente como el **principal exportador per cápita de software de América Latina**. Sus marcos normativos favorables para la radicación de corporaciones globales, la creación de zonas francas de servicios y los programas de educación digital conectada han convertido al país en un Hub de innovación de referencia para el continente.</p>
+        </section>
+
+        <!-- SECCIÓN 6: PLANIFICADOR ANUAL DE VIAJES -->
+        <section id="itinerario">
+            <h2>Estacionalidad, Clima y Cronograma para el Viajero</h2>
+            <p>Planifique su estadía analizando las características climáticas y festividades que ocurren a lo largo del año civil:</p>
+            
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>Período Temporal</th>
+                        <th>Clasificación de Temporada</th>
+                        <th>Dinámicas Turísticas y Eventos Destacados</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Diciembre a Febrero</strong></td>
+                        <td>Temporada Alta de Verano</td>
+                        <td>Máxima afluencia en las playas oceánicas de Maldonado y Rocha. Se celebran los desfiles inaugurales del Carnaval más largo del mundo en las avenidas montevideanas.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Marzo a Mayo</strong></td>
+                        <td>Temporada de Otoño</td>
+                        <td>Época ideal para el enoturismo y las cosechas de uva Tannat en las bodegas patrimoniales de Canelones y Colonia. Temperaturas apacibles y agradables.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Junio a Agosto</strong></td>
+                        <td>Temporada de Invierno</td>
+                        <td>Foco en el turismo termal en el litoral norte (Salto y Paysandú). Comienza la temporada de avistamiento de la Ballena Franca Austral en las costas del sureste.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Septiembre a Noviembre</strong></td>
+                        <td>Temporada de Primavera</td>
+                        <td>Auge del turismo rural y ecoturismo en las estancias del interior del país, quebradas y áreas protegidas debido a la floración del paisaje campestre.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- SECCIÓN 7: FORMULARIO CONSULAR Y MAPA INTERACTIVO -->
+        <section id="registro">
+            <h2>Canales de Consulta y Delimitación Territorial</h2>
+            <div class="form-layout">
+                <div class="form-column">
+                    <h3>Ubicación en el Cono Sur</h3>
+                    <p>Uruguay ocupa una posición geopolítica clave en Sudamérica, limitando de manera directa con Argentina y Brasil, y ofreciendo una salida marítima abierta al Océano Atlántico.</p>
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3405.8118029671694!2d-56.164531!3d-34.901113!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x959f80ffc63bf7d3%3A0x4b4d6821950a6d14!2sUruguay!5e0!3m2!1ses!2s!4v1700000000000!5m2!1ses!2s" 
+                        width="100%" 
+                        height="380" 
+                        style="border:0; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+                <div class="form-column">
+                    <h3>Formulario de Registro y Solicitud de Información</h3>
+                    <form action="#" method="POST">
+                        <div class="input-group">
+                            <label for="txt-nombre">Nombre Completo o Razón Social:</label>
+                            <input type="text" id="txt-nombre" name="txt-nombre" placeholder="Ej. Juan Manuel Pérez" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="txt-email">Dirección de Correo Electrónico:</label>
+                            <input type="email" id="txt-email" name="txt-email" placeholder="contacto@dominio.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="select-perfil">Perfil del Solicitante:</label>
+                            <select id="select-perfil" name="select-perfil">
+                                <option value="turista">Turismo Vacacional</option>
+                                <option value="inversor">Inversión y Tecnología</option>
+                                <option value="estudiante">Académico / Intercambio</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="txt-mensaje">Describa los requerimientos de su viaje o investigación:</label>
+                            <textarea id="txt-mensaje" name="txt-mensaje" rows="5" placeholder="Redacte de forma clara su consulta aquí..." required></textarea>
+                        </div>
+                        <button type="submit">Procesar y Enviar Solicitud</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- PIE DE PÁGINA INSTITUCIONAL -->
+    <footer>
+        <p>&copy; 2026 Portal Informativo de Uruguay Natural. Material desarrollado con fines educativos y de promoción internacional.</p>
+        <p style="font-size: 0.85rem; color: #a0aec0; max-width: 700px; margin: 1rem auto 0; line-height: 1.5;">Aviso técnico: Este portal web hace uso de recursos locales específicos para audio y video (`Nueva grabación 3.m4a` y `videoplayback.mp4`), complementados con enlaces dinámicos estables para las imágenes de cobertura provistas por el repositorio Unsplash.</p>
+    </footer>
+
+    <!-- LOGICA JAVASCRIPT EMBUDA PARA EL BALANCEO DE VOLUMEN REQUERIDO -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var trackPresentacion = document.getElementById("track-presentacion");
+            var trackFondo = document.getElementById("track-fondo");
+
+            // Aseguramos que el primer audio (Voz de Cristian) suene con total fuerza en primer plano
+            trackPresentacion.volume = 1.0;
+
+            // Atenuamos el segundo archivo de video/música para que sirva de fondo sutil sin molestar al usuario
+            trackFondo.volume = 0.12;
+            
+            // Intento de reproducción automática para el fondo
+            trackFondo.play().catch(function(error) {
+                console.log("La política del navegador requiere interacción del usuario para iniciar el audio de fondo.");
+            });
+        });
+    </script>
+
+</body>
+</html>
